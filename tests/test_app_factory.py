@@ -82,7 +82,7 @@ def test_the_service_is_mounted_under_its_deployment_prefix():
 
 
 def test_sentry_is_initialised_without_personal_data(monkeypatch):
-    """The six options of the 2026-08-24 fix, pinned -- now installed, not repeated.
+    """The options of the 2026-08-24 fix, pinned -- now installed, not repeated.
 
     They no longer live in this package: `install_observability` applies the set that
     `edutap.observability_settings` chose against measurements, and the reasoning for
@@ -104,11 +104,24 @@ def test_sentry_is_initialised_without_personal_data(monkeypatch):
         )
     )
 
-    assert captured["send_default_pii"] is False
-    assert captured["include_local_variables"] is False
+    # sentry-sdk 3 replaced `send_default_pii` and `include_local_variables` with
+    # `data_collection`, whose defaults COLLECT whatever is omitted. So the
+    # categories that carried the 2026-08-24 leak are asserted one by one: frame
+    # variables (where the raw ASGI scope and its bearer token sat), the person,
+    # cookies, headers, bodies and the query string.
+    data_collection = captured["data_collection"]
+    assert data_collection["stack_frame_variables"] is False
+    assert data_collection["user_info"] is False
+    assert data_collection["cookies"] == {"mode": "off"}
+    assert data_collection["http_headers"] == {"request": {"mode": "off"}}
+    assert data_collection["http_bodies"] == []
+    assert data_collection["url_query_params"] == {"mode": "off"}
     assert captured["max_request_body_size"] == "never"
     assert captured["max_breadcrumbs"] == 0
-    assert captured["traces_sample_rate"] == 0
+    # `None` rather than `0`: no transaction is started at all, so there is nothing
+    # to discard and no client report about it. Tracing is the collector's job.
+    assert captured["traces_sample_rate"] is None
+    assert captured["auto_session_tracking"] is False
     assert captured["environment"] == "production"
 
 
