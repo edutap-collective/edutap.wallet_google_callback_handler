@@ -387,19 +387,20 @@ wheels = [
 
 [[package]]
 name = "edutap-observability-settings"
-version = "0.1.6"
+version = "0.3.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "edutap-data-models" },
     { name = "logfire" },
+    { name = "opentelemetry-api" },
     { name = "pydantic" },
     { name = "pydantic-settings" },
     { name = "sentry-sdk" },
     { name = "structlog" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ff/25/46f52fdeed960eb00dd06661026710c0924ed9f10bae4e772d25a816b688/edutap_observability_settings-0.1.6.tar.gz", hash = "sha256:ece00dc4a45116597d02ccd0f7913ed035362791b560d51bea26046e10750905", size = 44528, upload-time = "2026-08-28T22:45:55.258Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/fe/52/e8abac6489e5b05ff0ee1fdaf55ee9e893c5bfc73735c58583e4834eeeaa/edutap_observability_settings-0.3.0.tar.gz", hash = "sha256:e2d87c9f228a55e5a661fcd7a41f772a207cb061ea19b79d6adca286d6bc21df", size = 56304, upload-time = "2026-12-07T21:13:42.354Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/48/02/ee7107d835716b62567a9dceea470946086b3f2b86f0c309d67eff578697/edutap_observability_settings-0.1.6-py3-none-any.whl", hash = "sha256:ef66142af72809563b0e7d9fc74574ba3cf97ff08ba4f66e439c681a6282b14b", size = 19838, upload-time = "2026-08-28T22:45:53.708Z" },
+    { url = "https://files.pythonhosted.org/packages/18/dc/8732bceb0a45b7731348ab078e88b51b89e67deef0e0f02afca5e39868e5/edutap_observability_settings-0.3.0-py3-none-any.whl", hash = "sha256:6e413610026aea6ed9a2cc515576442e7153b4c7a836b9f159664492cbd8a7dd", size = 25002, upload-time = "2026-12-07T21:13:41.362Z" },
 ]
 
 [package.optional-dependencies]
@@ -471,7 +472,7 @@ typecheck = [
 requires-dist = [
     { name = "aiokafka" },
     { name = "edutap-data-models", specifier = ">=0.3.0" },
-    { name = "edutap-observability-settings", extras = ["fastapi"], specifier = ">=0.1.6,<0.2" },
+    { name = "edutap-observability-settings", extras = ["fastapi"], specifier = ">=0.3,<0.4" },
     { name = "edutap-wallet-google", extras = ["callback"], specifier = ">=1.0.0b1" },
     { name = "fastapi", specifier = ">=0.115.7" },
     { name = "pydantic", specifier = ">=2.0" },
@@ -1279,15 +1280,15 @@ wheels = [
 
 [[package]]
 name = "sentry-sdk"
-version = "2.68.1"
+version = "3.0.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "certifi" },
     { name = "urllib3" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/9a/e7/c504a4bd2d95df2e0ab73714a9161ff1cf6ff1486922685e5f46dfd9eba8/sentry_sdk-2.68.1.tar.gz", hash = "sha256:6a97895230b04bc35d4d8d2e51e3b9e21902dfb0086ccf1f131a80c15c7b997a", size = 1019262, upload-time = "2026-08-24T13:09:38.108Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/63/94/c83bcad2118a98b6d4c2dd095323a5cc464f773531bbdc8daf4e8fbb3439/sentry_sdk-3.0.2.tar.gz", hash = "sha256:373f0a15aec8faccfac73bc5e2936224b3ed0802d4316065d418ff3898b9a2da", size = 894198, upload-time = "2026-11-30T08:53:53.106Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/2b/28/465ad9382be98f2172e691f5836cf87f936773913ad7ab85ba1ba1d6706e/sentry_sdk-2.68.1-py3-none-any.whl", hash = "sha256:775b78871783a0ffd758276ad01b3bb2b1ebcdad8f9d2f0a7723f76b73c99b65", size = 520851, upload-time = "2026-08-24T13:09:36.186Z" },
+    { url = "https://files.pythonhosted.org/packages/d1/4e/05c3d8e8df0d0b272ad6ee8ce2465ec7f4cae3bc6124151ff5771d353d6f/sentry_sdk-3.0.2-py3-none-any.whl", hash = "sha256:28d9a54cfd3a278618ebb883c1eb93957505f0688d4c15c8ffc9c56ec3bc7c19", size = 477926, upload-time = "2026-11-30T08:53:52.039Z" },
 ]
 
 [[package]]
